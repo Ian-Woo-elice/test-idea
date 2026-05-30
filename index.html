@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Finance Tracker - Premium Financial Hub</title>
+    <!-- Google Fonts: Inter & Outfit for modern elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for premium flat modern outline icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js for premium smooth charting -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Desktop Simulator Frame Wrapper -->
+    <div class="simulator-wrapper">
+        <div class="iphone-14-frame">
+            <!-- Galaxy S26 Ultra Ultra-mini Punchhole Camera -->
+            <div class="galaxy-punchhole"></div>
+
+            <!-- Floating Elegant Glassmorphism Toast Banner -->
+            <div class="ios-toast" id="iosToast">
+                <div class="toast-content">
+                    <i data-lucide="check-circle" class="toast-icon success" id="toastIcon"></i>
+                    <div class="toast-text">
+                        <span class="toast-title" id="toastTitle">알림</span>
+                        <span class="toast-desc" id="toastDesc">작업이 완료되었습니다.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- iOS Dynamic Glassmorphism Auth Screen -->
+            <div class="auth-screen active" id="authScreen">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="auth-logo">
+                            <i data-lucide="wallet" class="logo-icon"></i>
+                        </div>
+                        <h2 class="auth-title">Finance Tracker</h2>
+                        <p class="auth-subtitle">자산 관리의 새로운 기준</p>
+                    </div>
+                    
+                    <!-- Segmented Control for Toggle Sign In / Sign Up -->
+                    <div class="segmented-control auth-toggle">
+                        <button class="segment active" id="toggleSignInBtn" data-mode="signin">로그인</button>
+                        <button class="segment" id="toggleSignUpBtn" data-mode="signup">회원가입</button>
+                    </div>
+
+                    <div class="auth-form">
+                        <div class="ios-input-group">
+                            <label for="authEmail" class="ios-label">이메일 주소</label>
+                            <input type="email" id="authEmail" placeholder="example@email.com" class="ios-form-input">
+                        </div>
+                        <div class="ios-input-group">
+                            <label for="authPassword" class="ios-label">비밀번호</label>
+                            <input type="password" id="authPassword" placeholder="6자리 이상 비밀번호" class="ios-form-input">
+                        </div>
+                        
+                        <button class="ios-btn-submit" id="authSubmitBtn">로그인</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="ios-status-bar">
+                <div class="status-time" id="statusTime">09:41</div>
+                <div class="status-icons">
+                    <i data-lucide="signal" class="status-icon"></i>
+                    <i data-lucide="wifi" class="status-icon"></i>
+                    <i data-lucide="battery" class="status-icon-battery"></i>
+                </div>
+            </div>
+
+            <!-- App Main Container -->
+            <main class="app-container">
+                <!-- SCREEN 1: Dashboard (Default) -->
+                <section id="screen-dashboard" class="app-screen active">
+                    <header class="screen-header">
+                        <div class="header-left">
+                            <span class="greeting" id="greetingDate">5월 30일 토요일</span>
+                            <h1 style="font-family:'Outfit', sans-serif; letter-spacing:-0.8px;">Finance Tracker</h1>
+                        </div>
+                        <button class="icon-btn theme-toggle" id="themeToggleBtn">
+                            <i data-lucide="moon" id="themeIcon"></i>
+                        </button>
+                    </header>
+
+                    <div class="screen-scrollable">
+                        <!-- Premium Interactive Wallet Card -->
+                        <div class="apple-card" id="balanceCard">
+                            <div class="card-glow"></div>
+                            <div class="card-content">
+                                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                                    <div>
+                                        <span class="card-label">총 자산 (현금 + 투자)</span>
+                                        <h2 class="card-balance" id="totalBalance">₩0</h2>
+                                    </div>
+                                    <!-- Real Time Feed tag -->
+                                    <div class="market-active-tag">
+                                        <span class="pulse-dot"></span>
+                                        <span class="pulse-label">실시간 시세 연동</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="card-flow-item">
+                                        <span class="flow-label">순수 현금 자산</span>
+                                        <span class="flow-amount income" id="netCashBalance">₩0</span>
+                                    </div>
+                                    <div class="card-flow-item" style="align-items:flex-end;">
+                                        <span class="flow-label">투자 평가액</span>
+                                        <span class="flow-amount" id="totalInvestmentVal" style="color:rgba(255,255,255,0.95)">₩0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fixed vs Variable Expense Breakdown Meter -->
+                        <div class="summary-section">
+                            <h3 class="section-title">이번 달 지출 대분류 분석</h3>
+                            <div class="budget-ring-card fixed-vs-var-card">
+                                <div class="indicator-header">
+                                    <div class="ind-item">
+                                        <span class="ind-dot fixed"></span>
+                                        <span class="ind-name">고정 지출</span>
+                                        <span class="ind-val" id="fixedExpenseVal">₩0</span>
+                                    </div>
+                                    <div class="ind-item">
+                                        <span class="ind-dot variable"></span>
+                                        <span class="ind-name">변동 지출</span>
+                                        <span class="ind-val" id="variableExpenseVal">₩0</span>
+                                    </div>
+                                </div>
+                                <div class="ios-progress-container">
+                                    <div class="ios-progress-bar" id="fixedExpenseProgressBar" style="width: 50%;"></div>
+                                </div>
+                                <div class="indicator-footer" id="fixedVsVarText">
+                                    지출 내역을 분석하고 있습니다.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Smart Activity Ring Widget (Budget) -->
+                        <div class="summary-section">
+                            <h3 class="section-title">이번 달 예산 소비</h3>
+                            <div class="budget-ring-card">
+                                <div class="ring-container">
+                                    <svg class="progress-ring" width="110" height="110">
+                                        <circle class="progress-ring__circle-bg" stroke="var(--bg-tertiary)" stroke-width="12" fill="transparent" r="44" cx="55" cy="55"/>
+                                        <circle class="progress-ring__circle" id="budgetRing" stroke="var(--accent-orange)" stroke-width="12" stroke-dasharray="276.46" stroke-dashoffset="276.46" stroke-linecap="round" fill="transparent" r="44" cx="55" cy="55"/>
+                                    </svg>
+                                    <div class="ring-label-center">
+                                        <span class="ring-percent" id="budgetPercent">0%</span>
+                                    </div>
+                                </div>
+                                <div class="ring-details">
+                                    <div class="budget-status">
+                                        <span class="budget-desc" id="budgetText">설정된 예산이 없습니다.</span>
+                                        <h4 class="budget-remaining" id="budgetRemaining">남은 예산: ₩0</h4>
+                                    </div>
+                                    <button class="text-btn" id="setBudgetShortcutBtn">예산 설정하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Regular Bills / Subscription D-day Reminder Widget -->
+                        <div class="summary-section">
+                            <h3 class="section-title">정기 고정비 / 구독 리마인더</h3>
+                            <div class="subscription-widget" id="subscriptionWidget">
+                                <!-- Populated dynamically -->
+                                <div class="empty-state mini">
+                                    <i data-lucide="bell-off" class="empty-icon mini"></i>
+                                    <p>등록된 정기 결제가 없습니다. 설정 탭에서 관리하세요.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ETF / Stock Portfolio Widget -->
+                        <div class="summary-section">
+                            <div class="section-header">
+                                <h3 class="section-title">나의 투자 자산 (ETF/주식)</h3>
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <button class="icon-btn" id="syncStockBtn" style="width:28px; height:28px; background:var(--bg-tertiary);" title="실시간 시세 동기화">
+                                        <i data-lucide="rotate-cw" style="width:13px; height:13px;" id="syncIcon"></i>
+                                    </button>
+                                    <span class="portfolio-gain-badge" id="portfolioTotalGain">+0.00%</span>
+                                </div>
+                            </div>
+                            <div class="portfolio-list" id="portfolioWidgetList">
+                                <!-- Populated dynamically -->
+                                <div class="empty-state mini">
+                                    <i data-lucide="trending-up" class="empty-icon mini"></i>
+                                    <p>등록된 투자 자산이 없습니다. 설정 탭에서 추가하세요.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Transactions -->
+                        <div class="summary-section">
+                            <div class="section-header">
+                                <h3 class="section-title">최근 거래 내역</h3>
+                                <button class="text-btn" id="viewAllTransactionsBtn">더 보기</button>
+                            </div>
+                            <div class="recent-list" id="recentList">
+                                <div class="empty-state">
+                                    <i data-lucide="receipt" class="empty-icon"></i>
+                                    <p>등록된 내역이 없습니다.<br>아래 + 버튼을 눌러 기록해 보세요.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SCREEN 2: History (List view) -->
+                <section id="screen-history" class="app-screen">
+                    <header class="screen-header-large">
+                        <h1>소비 내역</h1>
+                        <!-- iOS Styled Period Filter Segmented Control -->
+                        <div class="segmented-control period-filter">
+                            <button class="segment active" data-period="daily">일간</button>
+                            <button class="segment" data-period="weekly">주간</button>
+                            <button class="segment" data-period="monthly">월간</button>
+                            <button class="segment" data-period="yearly">연간</button>
+                        </div>
+                    </header>
+
+                    <div class="screen-scrollable">
+                        <!-- Summary mini bar -->
+                        <div class="period-summary-bar">
+                            <div class="summary-box">
+                                <span class="summary-box-label">수입 합계</span>
+                                <span class="summary-box-val income" id="historyPeriodIncome">₩0</span>
+                            </div>
+                            <div class="summary-box">
+                                <span class="summary-box-label">지출 합계</span>
+                                <span class="summary-box-val expense" id="historyPeriodExpense">₩0</span>
+                            </div>
+                        </div>
+
+                        <!-- History List -->
+                        <div class="history-list-container" id="historyListContainer">
+                            <!-- Populated dynamically -->
+                            <div class="empty-state">
+                                <i data-lucide="calendar" class="empty-icon"></i>
+                                <p>해당 기간에 기록된 내역이 없습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SCREEN 3: Statistics (Charts) -->
+                <section id="screen-stats" class="app-screen">
+                    <header class="screen-header">
+                        <h1>자산 분석</h1>
+                    </header>
+
+                    <div class="screen-scrollable">
+                        <!-- Chart Card 1: Asset Trend -->
+                        <div class="chart-card">
+                            <h3 class="chart-title">자산 변동 추이</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="assetTrendChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart Card 2: Group (Fixed vs Var) Breakdown -->
+                        <div class="chart-card">
+                            <h3 class="chart-title">고정비 vs 변동비 비중</h3>
+                            <div class="chart-wrapper doughnut">
+                                <canvas id="groupBreakdownChart"></canvas>
+                            </div>
+                            <div class="chart-legend" id="groupLegend">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+
+                        <!-- Chart Card 3: Expense Category Breakdown -->
+                        <div class="chart-card">
+                            <h3 class="chart-title">상세 지출 카테고리 비율</h3>
+                            <div class="chart-wrapper doughnut">
+                                <canvas id="categoryBreakdownChart"></canvas>
+                            </div>
+                            <div class="chart-legend" id="categoryLegend">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SCREEN 4: Settings & Categories -->
+                <section id="screen-settings" class="app-screen">
+                    <header class="screen-header">
+                        <h1>설정 및 관리</h1>
+                    </header>
+
+                    <div class="screen-scrollable">
+                        <!-- Budget Setting Section -->
+                        <div class="settings-group">
+                            <div class="settings-group-title">월간 예산 설정</div>
+                            <div class="settings-card">
+                                <div class="settings-row">
+                                    <div class="settings-row">
+                                        <div class="settings-row-label">
+                                            <i data-lucide="piggy-bank" class="settings-row-icon"></i>
+                                            <span>한 달 예산</span>
+                                        </div>
+                                        <div class="settings-row-action">
+                                            <input type="text" id="budgetInput" placeholder="예산 입력" class="ios-input-number">
+                                            <span class="currency-label">원</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="settings-row-btn-container">
+                                    <button class="ios-btn-primary" id="saveBudgetBtn">예산 저장</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Manager Section -->
+                        <div class="settings-group">
+                            <div class="settings-group-title">카테고리 대분류 관리</div>
+                            <div class="settings-card">
+                                <!-- Add Category Form -->
+                                <div class="settings-row add-category-row" style="flex-direction:column; gap:10px; align-items:stretch;">
+                                    <div class="cat-input-wrapper">
+                                        <input type="color" id="newCatColor" value="#ff3b30" class="ios-color-picker">
+                                        <input type="text" id="newCatName" placeholder="새 카테고리명" class="ios-input-text">
+                                    </div>
+                                    <div style="display:flex; gap:8px;">
+                                        <select id="newCatGroup" class="ios-form-select" style="flex:1; padding:8px 12px; font-size:13px;">
+                                            <option value="variable">변동 지출</option>
+                                            <option value="fixed">고정 지출</option>
+                                            <option value="saving">저축 / 투자</option>
+                                            <option value="income">수입</option>
+                                        </select>
+                                        <button class="ios-btn-primary" id="addCategoryBtn" style="width:50px; padding:0;">
+                                            <i data-lucide="plus" style="margin:auto;"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic Category List -->
+                                <div class="settings-category-list" id="settingsCategoryList">
+                                    <!-- Dynamic -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ETF / Stock Investment Manager -->
+                        <div class="settings-group">
+                            <div class="settings-group-title" id="investGroupTitle">투자 자산(ETF/주식) 등록</div>
+                            <div class="settings-card" id="investFormCard">
+                                <div class="settings-row" style="flex-direction:column; gap:10px; align-items:stretch;">
+                                    <div style="display:flex; gap:8px;">
+                                        <input type="text" id="newInvestName" placeholder="종목코드 (예: 379800 또는 QQQ)" class="ios-input-text" style="flex:1;">
+                                        <input type="text" id="newInvestPrice" placeholder="현재가(원)" class="ios-input-text" style="width:110px;">
+                                    </div>
+                                    <div style="display:flex; gap:8px;">
+                                        <input type="text" id="newInvestAvgPrice" placeholder="평단가(원)" class="ios-input-text" style="flex:1;">
+                                        <input type="number" id="newInvestQty" placeholder="수량" class="ios-input-text" style="width:110px;">
+                                    </div>
+                                    <button class="ios-btn-primary" id="addInvestmentBtn">투자 종목 등록</button>
+                                </div>
+                                <div class="settings-category-list" id="settingsInvestmentList" style="max-height:180px;">
+                                    <!-- Dynamic -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bill / Subscription Manager -->
+                        <div class="settings-group">
+                            <div class="settings-group-title">정기 고정비 / 구독 서비스 관리</div>
+                            <div class="settings-card">
+                                <div class="settings-row" style="flex-direction:column; gap:10px; align-items:stretch;">
+                                    <div style="display:flex; gap:8px;">
+                                        <input type="text" id="newSubName" placeholder="서비스명 (예: 넷플릭스)" class="ios-input-text" style="flex:1;">
+                                        <input type="text" id="newSubCost" placeholder="월 결제액" class="ios-input-text" style="width:110px;">
+                                    </div>
+                                    <div style="display:flex; gap:8px; align-items:center;">
+                                        <span style="font-size:13px; color:var(--text-secondary);">매달</span>
+                                        <input type="number" id="newSubDay" min="1" max="31" placeholder="결제일 (1~31)" class="ios-input-text" style="flex:1;">
+                                        <span style="font-size:13px; color:var(--text-secondary);">일 결제</span>
+                                    </div>
+                                    <button class="ios-btn-primary" id="addSubscriptionBtn">정기 결제 등록</button>
+                                </div>
+                                <div class="settings-category-list" id="settingsSubscriptionList" style="max-height:180px;">
+                                    <!-- Dynamic -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Account & Security -->
+                        <div class="settings-group">
+                            <div class="settings-group-title">계정 및 보안</div>
+                            <div class="settings-card">
+                                <div class="settings-row" style="padding:12px 16px;">
+                                    <div class="settings-row-label">
+                                        <i data-lucide="user" class="settings-row-icon" style="color:var(--accent-indigo)"></i>
+                                        <span>연동 계정</span>
+                                    </div>
+                                    <span style="font-size:13px; color:var(--text-secondary);" id="userAccountEmail">-</span>
+                                </div>
+                                <div class="settings-row clickable" id="signOutBtn">
+                                    <div class="settings-row-label danger">
+                                        <i data-lucide="log-out" class="settings-row-icon"></i>
+                                        <span>로그아웃</span>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="chevron-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Reset & Info -->
+                        <div class="settings-group">
+                            <div class="settings-group-title">데이터 관리</div>
+                            <div class="settings-card">
+                                <div class="settings-row clickable" id="resetDataBtn">
+                                    <div class="settings-row-label danger">
+                                        <i data-lucide="trash-2" class="settings-row-icon"></i>
+                                        <span>모든 데이터 초기화</span>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="chevron-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Floating Action Button for Add Transaction -->
+            <button class="fab-add" id="fabAddBtn">
+                <i data-lucide="plus"></i>
+            </button>
+
+            <!-- Bottom Navigation Bar -->
+            <nav class="ios-tab-bar">
+                <button class="tab-item active" data-screen="dashboard">
+                    <i data-lucide="home" class="tab-icon"></i>
+                    <span class="tab-label">요약</span>
+                </button>
+                <button class="tab-item" data-screen="history">
+                    <i data-lucide="receipt" class="tab-icon"></i>
+                    <span class="tab-label">내역</span>
+                </button>
+                <button class="tab-item" data-screen="stats">
+                    <i data-lucide="pie-chart" class="tab-icon"></i>
+                    <span class="tab-label">분석</span>
+                </button>
+                <button class="tab-item" data-screen="settings">
+                    <i data-lucide="sliders" class="tab-icon"></i>
+                    <span class="tab-label">설정</span>
+                </button>
+            </nav>
+
+            <!-- iOS Home Indicator -->
+            <div class="ios-home-indicator"></div>
+
+            <!-- iOS Bottom Sheet Modal for Adding Transaction -->
+            <div class="bottom-sheet-backdrop" id="bottomSheetBackdrop">
+                <div class="bottom-sheet" id="bottomSheet">
+                    <div class="bottom-sheet-drag-handle"></div>
+                    <div class="bottom-sheet-header">
+                        <h2>기록 추가</h2>
+                        <button class="close-btn" id="closeBottomSheetBtn">
+                            <i data-lucide="x"></i>
+                        </button>
+                    </div>
+                    <div class="bottom-sheet-body">
+                        <!-- Transaction Type Toggle (Segmented) -->
+                        <div class="segmented-control type-toggle">
+                            <button class="segment active" id="typeExpenseBtn" data-type="expense">지출</button>
+                            <button class="segment" id="typeIncomeBtn" data-type="income">수입</button>
+                        </div>
+
+                        <!-- Main Inputs -->
+                        <div class="ios-input-group">
+                            <label for="transAmount" class="ios-label">금액</label>
+                            <div class="amount-input-wrapper">
+                                <span class="currency-symbol">₩</span>
+                                <input type="text" id="transAmount" placeholder="0" class="ios-amount-input" autofocus>
+                            </div>
+                        </div>
+
+                        <!-- Date Selection -->
+                        <div class="ios-input-group">
+                            <label for="transDate" class="ios-label">날짜</label>
+                            <input type="date" id="transDate" class="ios-form-input">
+                        </div>
+
+                        <!-- Category Selector -->
+                        <div class="ios-input-group">
+                            <label for="transCategory" class="ios-label">카테고리</label>
+                            <select id="transCategory" class="ios-form-select">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <!-- Memo -->
+                        <div class="ios-input-group">
+                            <label for="transMemo" class="ios-label">메모 (선택)</label>
+                            <input type="text" id="transMemo" placeholder="소비 메모를 입력하세요" class="ios-form-input">
+                        </div>
+
+                        <!-- Action Submit Button -->
+                        <button class="ios-btn-submit" id="saveTransactionBtn">저장하기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Compat SDK libraries -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <!-- Scripts -->
+    <script src="chart-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
